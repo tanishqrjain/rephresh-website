@@ -1,26 +1,84 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* --- DARK GREEN COLOR PALETTE (LIGHT THEME) --- */
+    --primary: 140 71% 15%; /* Very Dark Green (Like Logo) */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    --secondary: 142 30% 90%; /* Light Green Neutral */
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 140 71% 30%; /* Darker Green Accent */
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 140 71% 15%; /* Dark Green Ring */
+
+    --radius: 0.5rem;
+    
+    /* Custom Gradient Variable */
+    --gradient-hero: linear-gradient(180deg, hsl(210 40% 96.1% / 0.1), hsl(210 40% 96.1% / 0.5));
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    /* --- DARK GREEN COLOR PALETTE (DARK THEME) --- */
+    --primary: 140 71% 40%; /* Medium Dark Green */
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 142 30% 20%; /* Dark Green Neutral */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.4% 23.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 140 71% 30%; /* Dark Green Accent */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.4% 37.5%;
+    --input: 217.2 32.4% 37.5%;
+    --ring: 140 71% 40%; /* Medium Dark Green Ring */
+    
+    /* Custom Gradient Variable */
+    --gradient-hero: linear-gradient(180deg, hsl(222.2 84% 4.9% / 0.1), hsl(222.2 84% 4.9% / 0.5));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
